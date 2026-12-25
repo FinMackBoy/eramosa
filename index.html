@@ -57,6 +57,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hide{display:none!important}
 @media(max-width:1250px){#bar button:not(.on) .lbl{display:none}}
 @media(max-width:700px){#date{width:158px;font-size:21px}#purse{font-size:21px}#tips{top:80px}#todo{width:158px;font-size:13px;padding:6px 8px}#bar .lbl{display:none}#bar{gap:4px;padding:5px}#bar button{padding:3px 6px}#toast{bottom:calc(var(--barh,102px) + 20px);margin-left:12px;max-width:calc(100vw - 124px)}}
+#noteB{position:fixed;right:10px;top:42%;display:none;opacity:.95}#noteB.on{display:block}#modal.show~#noteB{display:none}
+#noteP{position:fixed;inset:0;display:none;background:#1a1009a6;padding:10px;overflow:auto;touch-action:auto}#noteP.show{display:block}
+#noteP section{width:min(520px,100%);margin:0 auto;background:var(--paper);border:4px solid var(--dwood);border-radius:6px;padding:14px 16px}
+#noteP h2{margin:0;font:400 30px/1.1 "Jersey 15",sans-serif;color:var(--dred)}#noteP p{margin:4px 0 8px;font-size:15px}
+#noteT{width:100%;box-sizing:border-box;min-height:96px;font:17px/1.4 Andika,Verdana,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--dwood);border-radius:4px;padding:8px 10px;resize:vertical;user-select:text;-webkit-user-select:text;touch-action:auto}#noteT:focus{outline:3px solid var(--gold);outline-offset:1px}
+#noteP .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#noteK{background:var(--gold)}
+#noteL{list-style:none;margin:12px 0 0;padding:0}#noteL li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:2px solid #d9bd83;padding:8px 0;white-space:pre-line;overflow-wrap:anywhere}#noteL small{display:block;font-size:13px}#noteL button{flex:none;width:44px;padding:0;font-size:26px}
 </style></head><body>
 <canvas id="view" aria-label="The farm"></canvas>
 <div id="hud" class="hide">
@@ -68,6 +75,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <div id="toast" role="status"></div>
 <div id="title"><div><h1>The Republic of Eramosa</h1><p class="sub">A farm on Wellington Road 29, 1972 to 2018</p></div><div id="menu" class="panel"></div></div>
 <div id="modal" role="dialog" aria-modal="true"><div id="card"></div></div>
+<button id="noteB">Note</button>
+<div id="noteP" role="dialog" aria-modal="true" aria-labelledby="noteQ"><section><h2 id="noteQ">Playtest note</h2><p id="noteW"></p><textarea id="noteT" aria-labelledby="noteQ" placeholder="What should change here?"></textarea><p id="noteS" role="status"></p><div class="btns"><button id="noteK">Save and keep playing</button><button id="noteX">Close</button><button id="noteC">Copy all</button><button id="noteH">Share</button><button id="noteZ">Delete all</button></div><ol id="noteL"></ol></section></div>
 <script>
 // ---------- ART: everything is painted in code, 16px tiles ----------
 const T=16,W=112,H=56;
@@ -1713,7 +1722,7 @@ const HELP=[['The two ways to play',()=>'Greatest Hits: the big memories, one ep
 ['Animals',()=>'Deer eat crops: run at them. Coyotes chase deer, so think twice before shooing one.\n\nRaccoons come at dusk. Lock the bin.']];
 async function howTo(){for(;;){const i=await ask({h:'How to play',t:'What would you like to know?',o:[...HELP.map(q=>({t:q[0]})),{t:'Back'}],esc:1});if(i>=HELP.length)return;await ask({h:HELP[i][0],t:HELP[i][1](),o:[{t:'Back'}],esc:1})}}
 const MUS=['Off','Quiet','Normal'];
-const soundOpts=()=>[{t:`Speed of the games: ${PACES[SET.pace??0][0]}`,s:'How quickly things happen in the mini games',f:()=>{SET.pace=((SET.pace??0)+1)%3;saveSet()}},{t:`Music: ${MUS[SET.music]}`,s:playing&&SET.music&&!mute?`Now playing: ${TUNES[playing.i].n}${TUNES[playing.i].by=='trad'?' (traditional)':''}`:'Banjo, guitar, harmonica and one foot',f:()=>{SET.music=(SET.music+2)%3;mute=false;saveSet();musicVol()}},{t:`Sound effects: ${SET.sfx?'On':'Off'}`,f:()=>{SET.sfx=SET.sfx?0:1;mute=false;saveSet();musicVol()}}];
+const soundOpts=()=>[noteOpt(),{t:`Speed of the games: ${PACES[SET.pace??0][0]}`,s:'How quickly things happen in the mini games',f:()=>{SET.pace=((SET.pace??0)+1)%3;saveSet()}},{t:`Music: ${MUS[SET.music]}`,s:playing&&SET.music&&!mute?`Now playing: ${TUNES[playing.i].n}${TUNES[playing.i].by=='trad'?' (traditional)':''}`:'Banjo, guitar, harmonica and one foot',f:()=>{SET.music=(SET.music+2)%3;mute=false;saveSet();musicVol()}},{t:`Sound effects: ${SET.sfx?'On':'Off'}`,f:()=>{SET.sfx=SET.sfx?0:1;mute=false;saveSet();musicVol()}}];
 async function menuOpen(){if(mode!='play')return;if(HIT)return hitMenu();for(;;){const o=[{t:'Back to the farm'},{t:'Pick a mini game',s:'Any of them, any time, or a walk through another year',f:arcade},{t:'Jump to a moment',s:'Hockey in the winter, raspberry season, and all the rest',x:async()=>{const e=await pickMoment('Go to the year and the season when it happened, and play it. Then carry on from there, or come back.');if(e)await jumpTo(e)}},{t:tipsOn()?'Hide the tips':'Show the tips',s:'The to do list and the instructions',f:async()=>tipsTo(tipsOn()?0:1)},{t:'How to play',f:howTo},{t:'Start the tutorial',s:'The clock waits while you learn',x:()=>{S.tut=0;tb=null}},{t:'Change year',s:`Forward or back. It is ${S.year} now`,x:changeYear},...soundOpts(),{t:'Save and quit to the title',s:'Continue picks up right here',x:()=>{save();location.reload()}}];
  const q=o[await ask({h:'Menu',t:`${SN[S.season]} ${S.year}`,o,esc:0})];if(q.f){await q.f();mode='play';continue}if(q.x)await q.x();hudT=0;return}}
 // ---------- SKIP YEARS ----------
@@ -2038,7 +2047,7 @@ let hudT=0;function hud(dt){if((hudT-=dt)>0||!S||mode=='title')return;hudT=.2;ti
 $('tipB').onclick=()=>{$('tipB').blur();tipsTo(tipsOn()?0:1)};$('toast').onclick=toastOff;
 $('menuB').onclick=()=>{$('menuB').blur();audioOn();menuOpen()};$('skipB').onclick=()=>{$('skipB').blur();audioOn();changeYear()};
 // ---------- INPUT ----------
-addEventListener('keydown',e=>{audioOn();if(mode=='dialog'){if(/^Digit[1-9]$/.test(e.code))choose&&choose(+e.code[5]-1);if(e.code=='Space')e.preventDefault();if(e.code=='Escape'&&escTo>=0&&choose)choose(escTo);return}if(mode!='play'&&mode!='hockey'&&!(SC&&mode==SC.k))return;keys[e.code]=1;if(/Arrow|Space/.test(e.code))e.preventDefault();if(e.code=='Space')held=true;if(e.repeat)return;if(e.code=='KeyI')return tipsTo(tipsOn()?0:1);if(mode=='hockey'){if(e.code=='KeyM'){mute=!mute;musicVol()}if(e.code=='Escape')hkEnd(1);if(e.code=='KeyE')hkPass();return}if(SC){if(SC.key)SC.key(e.code);if(!SC)return;if(e.code=='KeyM'){mute=!mute;musicVol()}if(e.code=='Escape')SC.esc();else if((e.code=='KeyE'||e.code=='Enter')&&SC.act){e.preventDefault();SC.act()}else if(e.code=='Space'&&SC.act&&SC.k!='mow'){SC.h=true;SC.act()}return}
+addEventListener('keydown',e=>{if(noteOpen)return;audioOn();if(mode=='dialog'){if(/^Digit[1-9]$/.test(e.code))choose&&choose(+e.code[5]-1);if(e.code=='Space')e.preventDefault();if(e.code=='Escape'&&escTo>=0&&choose)choose(escTo);return}if(mode!='play'&&mode!='hockey'&&!(SC&&mode==SC.k))return;keys[e.code]=1;if(/Arrow|Space/.test(e.code))e.preventDefault();if(e.code=='Space')held=true;if(e.repeat)return;if(e.code=='KeyI')return tipsTo(tipsOn()?0:1);if(e.code=='KeyN'&&SET.notes){e.preventDefault();return noteShow()}if(mode=='hockey'){if(e.code=='KeyM'){mute=!mute;musicVol()}if(e.code=='Escape')hkEnd(1);if(e.code=='KeyE')hkPass();return}if(SC){if(SC.key)SC.key(e.code);if(!SC)return;if(e.code=='KeyM'){mute=!mute;musicVol()}if(e.code=='Escape')SC.esc();else if((e.code=='KeyE'||e.code=='Enter')&&SC.act){e.preventDefault();SC.act()}else if(e.code=='Space'&&SC.act&&SC.k!='mow'){SC.h=true;SC.act()}return}
  if(e.code=='KeyE'||e.code=='Enter'){e.preventDefault();interact()}if(e.code=='KeyT')ride();if(!HIT){if(e.code=='KeyG')goTown();if(e.code=='KeyL')lawnJob();if(e.code=='KeyH')wagonRide();if(e.code=='KeyC')catalogue().then(bar)}if(e.code=='KeyZ')bed();if(e.code=='KeyO')plantOak();if(e.code=='KeyM'){mute=!mute;musicVol();toast(mute?'Sound off':'Sound on',1.5)}if(e.code=='Escape')menuOpen();
  if(e.code=='KeyQ'){const o=Object.keys(CROPS).filter(k=>CROPS[k].s.includes(S.season));S.seed=o[(o.indexOf(S.seed)+1)%o.length];bar()}});
 addEventListener('keyup',e=>{delete keys[e.code];if(e.code=='Space')held=false});addEventListener('blur',()=>{keys={};held=false;joy={x:0,y:0}});
@@ -2053,9 +2062,37 @@ function menu(){const s=load(),n=hitsN(),b=[];
  b.push(['Greatest Hits',n?`${n} of ${HITS.length} memories visited`:'The story of the farm, one memory at a time',async()=>{mode='title';await hitsMenu();if(mode!='play'&&!S)mode='title'}],['Free Play',s?`Your farm: ${SN[s.season]} ${s.year}`:'Any season, any year, forward or back',async()=>{mode='title';await freePlay()}],['Pick a mini game','Hockey, birds, mowing, buckthorn and more',async()=>{mode='title';await arcade();mode='title'}]);
  b.push(['How to play and sound','Controls, tips and music',async()=>{mode='title';for(;;){const o=[{t:'How to play',f:howTo},...soundOpts(),{t:'Back'}],q=o[await ask({h:'How to play and sound',t:'There is also a hands-on lesson at the start of a new 1972 farm.',o,esc:1})];mode='title';if(!q.f)return;await q.f();mode='title'}}]);
  $('menu').innerHTML=b.map((q,i)=>`<button data-i="${i}"${i<2?' class="big"':''}>${q[0]}<small>${q[1]}</small></button>`).join('');$('menu').onclick=e=>{const q=e.target.closest('button');if(q){audioOn();b[+q.dataset.i][2]()}}}
-let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;update(dt);hud(dt);render();requestAnimationFrame(frame)}
+let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!noteOpen){update(dt);hud(dt)}render();requestAnimationFrame(frame)}
 size();menu();
 const H0=window.claude&&window.claude.hot;if(H0&&H0.snapshot)H0.snapshot(()=>S&&mode!='title'?{s:S}:{});
 const boot=d=>{if(d&&d.s&&d.s.v==1){S=upgrade(d.s);startDay(true)}};if(H0&&H0.ready)H0.ready(boot);
 requestAnimationFrame(frame);
+// ---------- PLAYTEST NOTES: a small box to write in while playing ----------
+// Off for everybody until it is switched on: Menu, or open the page with ?notes at the end of the link.
+// Notes stay on the device. "Copy all" makes one text to paste into the chat with Claude.
+const NKEY='eramosa-notes',VERSION='Draft 16';
+let notes=[],noteOpen=false,noteAt='',noteWipe=0;try{notes=JSON.parse(localStorage.getItem(NKEY))||[]}catch(e){}
+const notesKeep=()=>{try{localStorage.setItem(NKEY,JSON.stringify(notes))}catch(e){}};
+const NOTE_AT={home:'Inside the house',barn:'Inside the barn',town:'In town',drive:'The drive to town'};
+function noteWhere(){const w=[];if(HIT)w.push(`Greatest Hits "${HIT.E.t}", ${HIT.look?'looking around':`step ${HIT.g+1}`}`);
+ if(mode=='hockey')w.push('Pond hockey');else if(SC)w.push(NOTE_AT[SC.k]||(GAMES[SC.k]&&GAMES[SC.k].n)||SC.k);
+ if(!S)return w.join(', ')||'Title screen';w.push(`${SN[S.season]} ${S.year}`);if(S.tut>=0&&!HIT&&LESSONS[S.tut])w.push(`Lesson ${S.tut+1}: ${LESSONS[S.tut].h}`);if(!SC&&mode=='play')w.push(`at ${S.px/T|0},${S.py/T|0}`);return w.join(', ')}
+const notesText=()=>`Playtest notes, The Republic of Eramosa (${VERSION}, ${touchy()?'touch':'keyboard'}, ${innerWidth}x${innerHeight})\n\n${notes.map((n,i)=>`${i+1}. [${n.w}] ${n.t}`).join('\n')}`;
+function notesOn(v){SET.notes=v?1:0;saveSet();$('noteB').classList.toggle('on',!!v);if(!v&&noteOpen)noteShut()}
+const noteOpt=()=>({t:`Playtest notes: ${SET.notes?'On':'Off'}`,s:SET.notes?'Tap Note at the side of the screen to write one':'Adds a Note button, for writing things down as you play',f:async()=>notesOn(!SET.notes)});
+function noteSay(s){$('noteS').textContent=s}
+function noteList(){const n=notes.length;$('noteL').innerHTML=notes.map((q,i)=>`<li><div><small>${esc(q.w)}</small>${esc(q.t)}</div><button data-i="${i}" aria-label="Delete note ${i+1}">&times;</button></li>`).join('');
+ $('noteC').textContent=n==1?'Copy the note':`Copy all ${n} notes`;for(const k of['noteC','noteZ'])$(k).style.display=n?'':'none';$('noteH').style.display=n&&navigator.share?'':'none';$('noteZ').textContent='Delete all';noteWipe=0;$('noteB').textContent=n?`Note (${n})`:'Note'}
+function noteShow(){if(noteOpen||$('modal').classList.contains('show'))return;noteOpen=true;keys={};held=false;joy={x:0,y:0};if(SC)SC.h=false;noteAt=noteWhere();$('noteW').textContent=noteAt;noteSay('The game is paused.');noteList();$('noteP').classList.add('show');$('noteT').focus()}
+function noteShut(){noteOpen=false;keys={};held=false;$('noteP').classList.remove('show');$('noteT').blur()}
+function noteSave(){const t=$('noteT').value.trim();if(!t)return false;notes.push({t,w:noteAt});$('noteT').value='';notesKeep();noteList();return true}
+async function noteCopy(){noteSave();const s=notesText();let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const a=$('noteT');a.value=s;a.focus();a.select();try{ok=document.execCommand('copy')}catch(e){}if(ok)a.value=''}
+ noteSay(ok?'Copied. Paste it into the chat with Claude.':'Your browser would not copy. The notes are in the box above, so select and copy them there.')}
+$('noteB').onclick=()=>{$('noteB').blur();noteShow()};$('noteX').onclick=noteShut;$('noteC').onclick=noteCopy;
+$('noteK').onclick=()=>{if(noteSave())noteShut();else{noteSay('Write something first.');$('noteT').focus()}};
+$('noteH').onclick=async()=>{noteSave();try{await navigator.share({text:notesText()})}catch(e){}};
+$('noteZ').onclick=()=>{if(!noteWipe){noteWipe=1;$('noteZ').textContent='Really delete all?';return}notes=[];notesKeep();noteList();noteSay('All notes deleted.')};
+$('noteL').onclick=e=>{const b=e.target.closest('button');if(!b)return;notes.splice(+b.dataset.i,1);notesKeep();noteList()};
+for(const v of['keydown','keyup'])$('noteP').addEventListener(v,e=>{e.stopPropagation();if(v=='keydown'&&e.code=='Escape')noteShut();if(v=='keydown'&&e.key=='Enter'&&(e.metaKey||e.ctrlKey))$('noteK').click()});
+if(/[?&]notes\b/.test(location.search))SET.notes=1,saveSet();$('noteB').classList.toggle('on',!!SET.notes);noteList();
 </script></body></html>
