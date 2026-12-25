@@ -837,7 +837,7 @@ Object.assign(FURN,{
  shelfV:(c,x,y)=>{bx(c,x,y-8,14,62,'#8a5230','#6a3e22',5);for(let j=0;j<17;j++){const k=['#4a7a4a','#a8322a','#d8a83a','#3a6a9a','#e8e0c8','#7ab0d8'][h2(j,3)*6|0];R(c,k,x+2,y-6+j*3,8+h2(j,5)*3,2)}R(c,'#e8edf0',x+3,y-13,8,2);R(c,'#e8edf0',x+6,y-16,2,8);R(c,'#c5322b',x+5,y-9,4,1)},
  kdesk:(c,x,y,Y)=>{bx(c,x,y,15,53,'#9a6438','#6a4226',7);if(Y<1980){R(c,'#e8d8a8',x+2,y+6,9,5);R(c,'#e8d8a8',x+3,y+5,9,5);R(c,'#cfd6dc',x+3,y+20,8,11);for(let i=0;i<6;i++)R(c,'#444',x+4+(i%2)*3,y+22+(i>>1)*3,2,2)}else if(Y<2005){R(c,'#dcd4c0',x+4,y+14,10,17);R(c,Y<1992?'#10241a':'#2a6a8a',x+4,y+16,3,13);R(c,'#5aff8a',x+5,y+19,1,5);R(c,'#e8e0cc',x+1,y+17,2,11)}else{R(c,'#a8acb0',x+3,y+18,9,12);R(c,'#5a8ac0',x+9,y+19,2,10)}R(c,'#fff',x+3,y+38,8,6);R(c,'#fff',x+4,y+40,8,6);R(c,'#2b58c4',x+10,y+3,3,3)},
  lshelf:(c,x,y)=>{bx(c,x,y-14,27,22,'#8a5230','#6a3e22',2);for(let j=0;j<2;j++)for(let i=0;i<8;i++)R(c,(j?['#f0c81e','#e8622a','#3a9ad0','#d8302a']:['#d8302a','#2b6ac0','#f0c81e','#3f9a5a'])[h2(i,j,4)*4|0],x+2+i*3,y-12+j*10,2,8)},
- hbed:(c,x,y)=>{bx(c,x,y,46,26,'#f4f0e6','#c8a070',5);R(c,'#8a5230',x,y-4,3,28);R(c,'#fff',x+5,y+3,8,15);R(c,'#d87aa0',x+16,y,30,21);for(let i=0;i<12;i++)R(c,['#ffe27a','#fff'][i%2],x+18+(i%6)*5,y+3+(i%4)*5,2,2)},
+ hbed:(c,x,y)=>{bx(c,x,y,46,37,'#f4f0e6','#c8a070',5);R(c,'#8a5230',x,y-4,3,39);R(c,'#fff',x+5,y+3,8,12);R(c,'#fff',x+5,y+18,8,12);R(c,'#0002',x+12,y+3,1,12);R(c,'#0002',x+12,y+18,1,12);R(c,'#d87aa0',x+16,y,30,32);for(let i=0;i<18;i++)R(c,['#ffe27a','#fff'][i%2],x+18+(i%6)*5,y+3+(i%6)*2+(i/6|0)*9,2,2)},
  closets:(c,x,y)=>{R(c,'#a87a4a',x+16,y,64,32);for(let j=0;j<2;j++){const b=y+j*16;R(c,'#c8ccd0',x+20,b+3,56,1);for(let i=0;i<9;i++)R(c,['#a8322a','#3a5a8a','#6a7a4a','#c9822a','#e8e0c8','#8a5a7a'][h2(i,j,6)*6|0],x+22+i*6,b+3,4,9+h2(i,j)*3);R(c,'#2b1a14',x+3,b,8,16);R(c,'#f4f0e6',x+4,b+1,6,14);R(c,'#d8a83a',x+8,b+8,1,2)}R(c,'#6e665a',x+12,y+15,68,2)}});
 const upStuff=o=>[o('drawers',7.6,1.3,2.4,.8,'Drawers','The top one is all suspenders. So is the second one.'),o('kbed',7.9,4.8,2.2,2.9,'Bed','',1),o('night',6.4,7,.9,.8,'Night table','A flashlight, for raccoons.'),o('night',10.6,7,.9,.8,'Night table','A book about airplanes, open at the same page since Tuesday.'),
  o('loo',6.4,9.6,.9,1,'Toilet','Occupied. It is always occupied.'),o('tubsh',8.1,9.3,3.6,1.3,'Bath and shower','There is a rubber duck in here older than some of the children.'),o('vanity',6.2,12.8,4,1,'Sink','Two people can brush their teeth here. Five have tried.'),o('linen',10.5,12.3,1.3,1.6,'Closet','Towels, and one good towel that nobody is allowed to use.'),
@@ -845,7 +845,7 @@ const upStuff=o=>[o('drawers',7.6,1.3,2.4,.8,'Drawers','The top one is all suspe
  o('kdesk',17,1.3,.95,3.3,"Ken's desk",hy(1980,'A calculator, a slide rule, and a box of punched cards. Do not drop the box.',hy(2005,'The computer at home. It is for work. There is a game of solitaire open.','A laptop, and forty years of filing that only you understand.'))),
  o('lshelf',14.1,5.95,1.7,.4,'Asterix and Tintin',"Every Asterix, and every Tintin. They have been read on these stairs, in the bath, and by flashlight. You read one standing up. Then you read another.",2),
  o('closets',21,6,5,2,'Closets','One for Anne, one for the boys. Something falls out of both.'),
- o('hbed',19.2,2,2.9,1.5,"Anne's bed",tomGone()?'Made up, for whenever Anne visits.':'A sketchbook is under the pillow. It is full of the lane.'),o('drawers',23.5,1.3,2.4,.8,"Anne's dresser",'Paintbrushes in the top drawer, all of them clean.'),o('stand',24.6,3.8,1,1,"Anne's easel",'The stone fences, in fall. It is very good. She says it is not finished.'),
+ o('hbed',19.2,1.6,2.9,2.2,"Anne's bed",tomGone()?'Made up, for whenever Anne visits.':'A sketchbook is under the pillow. It is full of the lane.'),o('drawers',23.5,1.3,2.4,.8,"Anne's dresser",'Paintbrushes in the top drawer, all of them clean.'),o('stand',24.6,3.8,1,1,"Anne's easel",'The stone fences, in fall. It is very good. She says it is not finished.'),
  o('bed1',19.3,10.7,1,2.1,"Sandy's bed",S.year<1976?'Words to eleven verses are written on the wall, very small.':'The bagpipes live under the bed. Tom has asked for a lock.'),o('bed2',24.4,10.7,1,2.1,"Tom's bed",'There is a sign: KNOCK FIRST, 25 CENTS. He has made four dollars.')];
 // White walls upstairs, green flowers in Ken's room, white flowers in the children's rooms, and a red carpet on the landing.
 const UPW={r4:'#cfdcb4',r5:'#f2f0ea',r6:'#f2f0ea',land:'#f2f0ea',clo:'#f2f0ea',r7:'#fbfaf5',r8:'#fbfaf5'},PETAL={r4:['#3f7a3a','#6a9a52','#f4f0d8'],r7:['#d8dcd0','#b8c8b4','#fff'],r8:['#e8d4da','#c4d0b8','#fff']};
@@ -1589,7 +1589,7 @@ const hitsN=()=>HITS.filter(h=>hitsDone[h.id]).length;
 async function hitsMenu(){for(;;){mode='title';const nx=HITS.findIndex(h=>!hitsDone[h.id]),n=hitsN(),o=[{t:nx<0?'Play freely now':n?`Carry on: ${HITS[nx].t}`:'Start at the beginning',s:nx<0?'Free Play, in any year you like':`${HITS[nx].y}. ${HITS[nx].d}`},...HITS.map(h=>({t:`${hitsDone[h.id]?'✓ ':''}${h.y} ${h.t}`,s:h.d})),{t:'Back'}];
  const i=await ask({h:'Greatest Hits',t:`${n?`${n} of ${HITS.length} memories visited. `:''}The farm, one memory at a time. Play them in order, or jump to any of them. They never change your Free Play farm.`,o,esc:1});mode='title';if(i==o.length-1)return;if(i==0&&nx<0)return freePlay();let k=i?i-1:nx;while(k!=null&&k<HITS.length)k=await playHit(k)}}
 async function playHit(n){const E=HITS[n];dream++;let nxt=null;try{HIT={E,n,g:0,f:{}};farmOf(E.y,E.s);S.mail=0;S.bin=true;S.vis=[];if(E.y>1972)S.len.fill(0);if(E.prep)E.prep();const[ax,ay]=E.at||[22.5,45.4];S.px=ax*T;S.py=ay*T;S.dir=0;
-  $('title').classList.add('hide');$('hud').classList.remove('hide');document.body.classList.add('hit');$('todo').dataset.k='';hudT=0;mode='play';SC=null;rebuild();if(!free(S.px,S.py)){S.px=22.5*T;S.py=46.5*T}spawnFamily();spawnT=9;bar();
+  $('title').classList.add('hide');$('hud').classList.remove('hide');document.body.classList.add('hit');$('todo').dataset.k='';hudT=0;mode='play';SC=null;rebuild();if(!free(S.px,S.py)){S.px=22.5*T;S.py=46.5*T}unstick();spawnFamily();spawnT=9;bar();
   if(await ask({who:E.who,h:`${E.y}: ${E.t}`,t:E.i,o:[{t:'Begin'},{t:'Back to the list'}],esc:1}))return null;
   if(E.run){await playGame(E.run,{was:'play'});HIT.g=1;await hitEnd()}else await new Promise(r=>{HIT.res=r});
   nxt=HIT.next?n+1:null;return nxt}
@@ -1947,6 +1947,9 @@ function paint(x,y){const c=ground.getContext('2d'),i=I(x,y),t=dry(i)?GR:ty[i],X
 // ---------- ENTITIES ----------
 const walkable=(x,y)=>{const a=x/T|0,b=y/T|0;if(x<4||y<4||!inb(a,b))return false;const i=I(a,b),t=ty[i];if(solidObj[i]||t==WATER&&!dry(i)||t==WOODS||S.rock[i]==2)return false;if(t==TRAIL&&!S.trail[i])return false;return true};
 const free=(x,y)=>walkable(x-4,y-1)&&walkable(x+4,y-1)&&walkable(x-4,y-5)&&walkable(x+4,y-5);
+// If Ken ever ends up inside something (the pool, a new wall), step to the nearest open ground that leads somewhere.
+const openAt=(x,y)=>{const ok=(a,b)=>free((a+.5)*T,(b+.7)*T);if(!ok(x,y))return false;const seen=new Set([x+','+y]),q=[[x,y]];while(q.length&&seen.size<160){const[a,b]=q.shift();for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=(a+i)+','+(b+j);if(!seen.has(k)&&ok(a+i,b+j)){seen.add(k);q.push([a+i,b+j])}}}return seen.size>=160};
+function unstick(){if(free(S.px,S.py))return;const x0=S.px/T|0,y0=S.py/T|0,l=[];for(let j=-14;j<15;j++)for(let i=-14;i<15;i++)l.push([Math.hypot(x0+i+.5-S.px/T,y0+j+.7-S.py/T),x0+i,y0+j]);l.sort((a,b)=>a[0]-b[0]);for(const[,x,y]of l)if(openAt(x,y)){S.px=(x+.5)*T;S.py=(y+.7)*T;return}}
 function spawnFamily(){ents=[];present().forEach((k,i)=>{let x,y,n=0;do{x=(12+h2(i,n,S.year)*17)*T;y=(44+h2(i,n,S.year+S.season)*7)*T;n++}while(!free(x,y)&&n<60);ents.push({k:'fam',id:k,x,y,dir:0,f:0,w:1+i,tx:x,ty:y})});spawnVisitors()}
 const ripe=u=>{const r=[];for(let i=0;i<W*H;i++)if(S.st[i]==3&&(!u||S.crop[i]=='corn'||S.crop[i]=='berry'))r.push(i);return r};
 const go=(e,x,y,v,dt)=>{const dx=x-e.x,dy=y-e.y,d=Math.hypot(dx,dy);if(d<2)return true;e.x+=dx/d*Math.min(d,v*dt);e.y+=dy/d*Math.min(d,v*dt);e.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?2:3):dy<0?1:0;e.f+=dt*8;return false};
@@ -2037,7 +2040,7 @@ async function bed(){if(HIT)return toast('Not yet. This is a day worth staying u
 function ride(){if(mode!='play')return;if(!S.tractor)return toast('No tractor yet. The mailbox has a catalogue.');if(S.driver){sandyBack('Sandy hands over the tractor, mid-verse.')}S.riding=!S.riding;if(S.riding)S.inT=0;if(!S.riding&&S.carry>4)toast('The wagon stays loaded.');beep(S.riding?90:70,.3,'sawtooth',.05);bar()}
 // ---------- UPDATE ----------
 let joy={x:0,y:0};
-function update(dt){clock+=dt*.8;if(msgT>0&&(msgT-=dt)<=0)toastOff();toastNext();if(mode=='hockey')return hkUpdate(dt*(.12+PACE()*.88));if(SC&&mode==SC.k)return scUpdate(dt);if(mode!='play')return;
+function update(dt){clock+=dt*.8;if(msgT>0&&(msgT-=dt)<=0)toastOff();toastNext();if(mode=='hockey')return hkUpdate(dt*(.12+PACE()*.88));if(SC&&mode==SC.k)return scUpdate(dt);if(mode!='play')return;unstick();
  if(HIT)hitUp();else if(S.tut>=0)tutor();else S.t+=dt*.5;if(S.mail==1&&S.tut<0&&!HIT&&S.t>6){S.mail=2;toast('Eight o\'clock, and the flag is up on the mailbox. "The mail\'s come!"',4)}if(S.season==0&&S.year>=1980&&!S.riding&&!S.talked.walk&&S.px>97*T&&S.py>26*T&&S.py<33*T){S.talked.walk=1;heart(5);toast('All the way down the lane, with the apple blossoms coming down on everyone. Nobody says anything for a while.',5)}if(S.t>=dayLen()){endDay(true);return}
  let dx=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)+joy.x,dy=(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0)+joy.y;const m=Math.hypot(dx,dy);S.mv=m>.2;
  const w=S.riding?TR[S.tractor]:MW[S.mower],mw=mowing();
@@ -2242,7 +2245,7 @@ HITS.splice(HITS.findIndex(h=>h.id=='lane')+1,0,{id:'cows',y:1975,s:2,t:'No scho
 // ---------- PLAYTEST NOTES: a small box to write in while playing ----------
 // Off for everybody until it is switched on: Menu, or open the page with ?notes at the end of the link.
 // Notes stay on the device. "Copy all" makes one text to paste into the chat with Claude.
-const NKEY='eramosa-notes',VERSION='Draft 18';
+const NKEY='eramosa-notes',VERSION='Draft 19';
 let notes=[],noteOpen=false,noteAt='',noteWipe=0;try{notes=JSON.parse(localStorage.getItem(NKEY))||[]}catch(e){}
 const notesKeep=()=>{try{localStorage.setItem(NKEY,JSON.stringify(notes))}catch(e){}};
 const NOTE_AT={home:'Inside the house',barn:'Inside the barn',om:'Monday night',town:'In town',drive:'The drive to town'};
